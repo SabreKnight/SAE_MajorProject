@@ -21,12 +21,20 @@ public class PlayerMovementScript : NetworkBehaviour
     [Rpc(SendTo.Server)]
     public void MovePlayer_Rpc(Vector2 moveDirection, float SprintValue)
     {
+        if(!IsServer)
+        {
+            Debug.Log("attempting to send movement data to client");
+            return;
+        }
+
         animator.SetFloat("Speed", Mathf.Abs(moveDirection.x) + Mathf.Abs(moveDirection.y));
         if(moveDirection == Vector2.zero)
         {
             rigidbodyRef.linearVelocity = Vector2.zero;
             return;    
         }
+
+        Debug.Log("player is moving on the server");
         
         SetFlip(moveDirection);
         //Debug.Log("Moving player: " + moveDirection);

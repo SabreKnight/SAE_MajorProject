@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Netcode;
 
 [System.Serializable]
 public class InstantiatedItem
@@ -9,6 +10,7 @@ public class InstantiatedItem
     public int HotInventoryIndex;   // this stores the index for whic hotInventory slot it links to
     public bool selectedItemBool = false; 
     public int quotaCount;
+    private bool HasValue;
 
     public InstantiatedItem(Item item, int size, int HotIndex)
     {
@@ -16,6 +18,7 @@ public class InstantiatedItem
         currentStackSize = size;
         HotInventoryIndex = HotIndex;
         quotaCount = HotIndex;
+        HasValue = true;
     }
 
     public InstantiatedItem(Item item, int size)
@@ -23,6 +26,7 @@ public class InstantiatedItem
         itemType = item;
         currentStackSize = size;
         HotInventoryIndex = 0;
+        HasValue = true;
     }
 
     public InstantiatedItem(Item item)
@@ -30,6 +34,7 @@ public class InstantiatedItem
         itemType = item;
         currentStackSize = 1;
         HotInventoryIndex = 0;
+        HasValue = true;
     }
 
     public InstantiatedItem(int HotIndex)
@@ -37,6 +42,7 @@ public class InstantiatedItem
         itemType = null;
         currentStackSize = 0;
         HotInventoryIndex = HotIndex;
+        HasValue = false;
     }
 
     public InstantiatedItem()
@@ -44,7 +50,6 @@ public class InstantiatedItem
         itemType = null;
         currentStackSize = 0;
         HotInventoryIndex = 0;
+        HasValue = false;
     }
-
-    
 }

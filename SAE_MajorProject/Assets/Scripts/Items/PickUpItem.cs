@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Runtime.CompilerServices;
 using Unity.Netcode;
@@ -11,7 +12,7 @@ public class PickUpItem : NetworkBehaviour
 
     [Header("Pickup Cooldown")]
     [SerializeField] private float CooldownTimer = 2f;
-    private bool Pickupbool = false; 
+    public DropPickUpState currentDropState;
 
     private SpriteRenderer spriteRenderer;
 
@@ -32,15 +33,11 @@ public class PickUpItem : NetworkBehaviour
     [SerializeField] private float PickupSpeed = 0.01f;
     [SerializeField] private float PickupDistance = 0.5f;
     
-
-    void OnEnable()
-    {
-        
-    }
+    
 
     void Update()
     {
-        if(Pickupbool)
+        if(currentDropState == DropPickUpState.grabbing)
         {
             if(playerRef == null)
             {
@@ -76,6 +73,7 @@ public class PickUpItem : NetworkBehaviour
 
     private IEnumerator DropAnimation()
     {
+        currentDropState = DropPickUpState.dropping;
         dropCurve = GameManager.Instance.DroppedItemAnimation;
         Debug.Log("Starting drop animation");
         startingposition = transform.position;
@@ -92,7 +90,7 @@ public class PickUpItem : NetworkBehaviour
         }
 
         yield return new WaitForSeconds(CooldownTimer);
-        Pickupbool = true;
+        currentDropState = DropPickUpState.grabbing;
         Debug.Log("Player can now pick up: " + this.gameObject.name);
     }
 
@@ -130,13 +128,18 @@ public class PickUpItem : NetworkBehaviour
             }
             else
             {
-                DestroyImmediate(this.gameObject);
+                DeactivateObject();
             }
         
     }
 
     public void SetupObject(InstantiatedItem newitem, float dropdirection, Vector3 Vect)
     {
+        if(!IsServer)
+        {
+            return;
+        }
+        
         transform.position = Vect;
         instantiatedItemRef = newitem;
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -151,10 +154,21 @@ public class PickUpItem : NetworkBehaviour
             HorizontalScale = HorizontalScale * dropdirection;  
         }
 
-        Pickupbool = false;
         StartCoroutine(DropAnimation());
 
     }
 
+    private void DeactivateObject()
+    {
+        currentDropState = DropPickUpState.deactive;
+        playerRef = null;
+        instantiatedItemRef = null;
+    }
 
+    public enum DropPickUpState
+    {
+        deactive = 0,
+        dropping = 1,
+        grabbing = 2
+    }
 }
