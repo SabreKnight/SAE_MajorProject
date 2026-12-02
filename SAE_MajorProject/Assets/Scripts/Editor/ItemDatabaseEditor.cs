@@ -1,5 +1,7 @@
 using UnityEngine;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using System.Collections.Generic;
 using System.Collections;
 using System.Linq;
@@ -13,7 +15,7 @@ public class ItemDatabaseEditor : EditorWindow
     [MenuItem("Major Project/Item Database")]
     public static void ShowWindow()
     {
-        ItemDatabaseEditor window = GetWindow<ItemDatabaseEditor>("ItemDataBase Editor");
+        ItemDatabaseEditor window = GetWindow<ItemDatabaseEditor>("ItemDataBase Editor" );
     }
 
     void OnGUI()
@@ -69,15 +71,21 @@ public class ItemDatabaseEditor : EditorWindow
         {
             Debug.Log("Item has been added to database");
             itemDataBase.ItemDatabaseList.Add(currentItemName, CurrentItemType);
+            #if UNITY_EDITOR
+                EditorUtility.SetDirty(itemDataBase);
+            #endif
         }
     }
 
     void RemoveItem()
     {
-        if(itemDataBase.ItemDatabaseList.ContainsKey(currentItemName))
+        if(itemDataBase.ItemDatabaseList.ContainsKey(currentItemName) )
         {
             itemDataBase.ItemDatabaseList.Remove(currentItemName);
             Debug.Log("Item Has been removed");
+            #if UNITY_EDITOR
+                EditorUtility.SetDirty(itemDataBase);
+            #endif
             return;
         }
         else
@@ -88,10 +96,25 @@ public class ItemDatabaseEditor : EditorWindow
 
     void ShowItems()
     {
-        if(ItemDatabase_Static.itemDataBase == null || itemDataBase.ItemDatabaseList.Count <= 0)
+
+        if(ItemDatabase_Static.itemDataBase == null || itemDataBase == null )
         {
-            EditorGUILayout.LabelField("No Items are in the database");
+            EditorGUILayout.LabelField("Cant find database");
             Debug.Log("Cannot fidn database");
+            return;
+        }
+
+        if(itemDataBase.ItemDatabaseList == null)
+        {
+            itemDataBase.ItemDatabaseList = new Dictionary<string, Item>();
+            Debug.Log("No database dictionary reference was found, so one has been created");
+        }
+
+        if(itemDataBase.ItemDatabaseList.Count <= 0)
+        {
+            
+            EditorGUILayout.LabelField("No Items are in the database");
+            Debug.Log("no items in databse");
             return;
         }
 
