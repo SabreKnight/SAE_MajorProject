@@ -241,7 +241,7 @@ public class InputManager_Cont : MonoBehaviour
 
         if(leftMouse.WasPressedThisFrame())
         {
-            interactionScript.LeftClick();
+            interactionScript.LeftClick_Rpc();
            // Debug.Log("Left Mouse was pressed this frame");
         }
 

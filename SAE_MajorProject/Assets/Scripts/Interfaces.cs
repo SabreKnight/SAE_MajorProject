@@ -34,7 +34,6 @@ public interface I_InteractObject
 
     public virtual int DepositItem(InstantiatedItem item, int panelIndex)
     {
-
         return 0;
     }
 }

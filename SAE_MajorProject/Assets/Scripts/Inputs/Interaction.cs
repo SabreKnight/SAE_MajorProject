@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Unity.Mathematics;
 using Unity.Netcode;
 using UnityEditor;
@@ -27,8 +28,16 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
         {
             playerHealth = GetComponent<PlayerHealth>();
         }
+
+        if(!IsOwner)
+        {
+            hitMarker.GetComponent<SpriteRenderer>().enabled = false;
+            Debug.Log("Hit marker deactivated on other clients");
+        }
     }
-    public void LeftClick()
+
+    [Rpc(SendTo.Server)]
+    public void LeftClick_Rpc()
     {
         if(helditem == null || ToolBehaviourManagerObject == null)  // checks if there is an object and tool behaviour to use
         {

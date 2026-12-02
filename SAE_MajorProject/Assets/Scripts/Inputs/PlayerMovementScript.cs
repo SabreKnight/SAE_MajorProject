@@ -28,6 +28,8 @@ public class PlayerMovementScript : NetworkBehaviour
         }
 
         animator.SetFloat("Speed", Mathf.Abs(moveDirection.x) + Mathf.Abs(moveDirection.y));
+        SetFlip_Rpc(moveDirection.x);
+        
         if(moveDirection == Vector2.zero)
         {
             rigidbodyRef.linearVelocity = Vector2.zero;
@@ -36,15 +38,22 @@ public class PlayerMovementScript : NetworkBehaviour
 
         Debug.Log("player is moving on the server");
         
-        SetFlip(moveDirection);
+        
         //Debug.Log("Moving player: " + moveDirection);
         rigidbodyRef.MovePosition((Vector2)transform.position + (moveDirection * SprintValue * movementSpeed));
     }
 
-    private void SetFlip(Vector2 moveDirection)
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SetFlip_Rpc(float moveDirection)
     {
+        if(moveDirection == 0)
+        {
+            return;
+        }
+
         bool tempbool = flipbool;
-        if(moveDirection.x < 0 )
+
+        if(moveDirection < 0)
         {
             flipbool = true;
         }

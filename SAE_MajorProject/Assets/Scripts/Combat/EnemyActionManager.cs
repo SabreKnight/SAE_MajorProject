@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
+using Unity.Netcode;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class EnemyActionManager : MonoBehaviour
+public class EnemyActionManager : NetworkBehaviour
 {
     protected Health_BaseClass CharacterHealth;
     public Rigidbody2D rigidbody2DRef;
@@ -13,6 +14,7 @@ public class EnemyActionManager : MonoBehaviour
     [SerializeField] protected List<BehaviourState_BaseClass> behaviourList;
     public bool isFixedUpdateState = false;
     public float EnemyMovementSpeed;
+    private bool flipbool;
     
     public Animator animator;
     public SpriteRenderer spriteRenderer;
@@ -40,6 +42,7 @@ public class EnemyActionManager : MonoBehaviour
 
     protected void Update()
     {
+
         if(!isFixedUpdateState)
         {
             ActiveUpdate();
@@ -48,6 +51,7 @@ public class EnemyActionManager : MonoBehaviour
 
     protected void FixedUpdate()
     {
+
         if(isFixedUpdateState)
         {
             ActiveUpdate();
@@ -56,6 +60,12 @@ public class EnemyActionManager : MonoBehaviour
 
     protected void ActiveUpdate()
     {
+        if(!IsServer)
+        {
+            Debug.Log("Canceling enemy action due to not being on server");
+            return;
+        }
+
         if(!CurrentStateClass.ActiveBehaviourState())
         {
             Swapbehaviours();
@@ -130,7 +140,6 @@ public class EnemyActionManager : MonoBehaviour
 
     public IEnumerator WaitMethod()
     {
-        
         completedWait = false;
         Debug.Log("Starting cooldown attack method");
         CurrentWaitTime = 0f;
@@ -141,6 +150,25 @@ public class EnemyActionManager : MonoBehaviour
         }
         completedWait = true;
         yield return null;
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    public void CheckFlip_Rpc(float moveDirection)
+    {
+        bool tempbool = flipbool;
+        if(moveDirection < 0 )
+        {
+            flipbool = true;
+        }
+        else
+        {
+            flipbool = false;
+        }
+
+        if(tempbool != flipbool)
+        {
+            spriteRenderer.flipX = flipbool;
+        }
     }
 
 }

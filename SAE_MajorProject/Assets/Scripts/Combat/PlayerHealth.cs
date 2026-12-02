@@ -20,8 +20,12 @@ public class PlayerHealth : Health_BaseClass
     
     void Start()
     {
-        HealthGetSet = 0;
+        if(IsOwner)
+        {
+            HealthUpdateText_Rpc(health);
+        }
     }
+
     protected override float HealthGetSet
     {
         get
@@ -36,13 +40,12 @@ public class PlayerHealth : Health_BaseClass
 
             if(healthIsOwner == true)
             {
-                healthSlider.value = health;
-                healthText.text = "Health: " + health.ToString();
+                HealthUpdateText_Rpc(health);
             }
 
             if(value < 0)
             {
-                StartCoroutine(DamageEffect());    
+                DamageEffect_PermRPC();    
             }
 
             if(health <= 0f)
@@ -50,6 +53,16 @@ public class PlayerHealth : Health_BaseClass
                 health = fullhealth;
                 CharacterDeath();
             }
+        }
+    }
+
+    [Rpc(SendTo.Owner)]
+    private void HealthUpdateText_Rpc(float heal)
+    {
+        if(IsOwner)
+        {
+            healthSlider.value = heal;
+            healthText.text = "Health: " + heal.ToString();
         }
     }
 
@@ -75,6 +88,7 @@ public class PlayerHealth : Health_BaseClass
         HealthGetSet = 1;
     }
 
+    
     protected override IEnumerator DamageEffect()
     {
         GameManager.Instance.audioManagerSingleton.PlayAudio("Hurt", true);

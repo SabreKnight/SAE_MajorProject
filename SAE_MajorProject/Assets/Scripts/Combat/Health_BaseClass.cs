@@ -1,9 +1,10 @@
 using System.Collections;
+using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
-public class Health_BaseClass : MonoBehaviour, I_Dammageable, I_HitObject
+public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
 {
     [SerializeField] protected SpriteRenderer spriteRenderer;
     [SerializeField] protected Color BaseColour = new Color(1f, 1f, 1f, 1f);
@@ -45,7 +46,7 @@ public class Health_BaseClass : MonoBehaviour, I_Dammageable, I_HitObject
 
             if(value < 0)
             {
-                StartCoroutine(DamageEffect());    
+                DamageEffect_PermRPC();    
             }
 
             if(health <= 0f)
@@ -64,6 +65,12 @@ public class Health_BaseClass : MonoBehaviour, I_Dammageable, I_HitObject
 
     public void Damaged(AttackStats attackStats, Vector3 hitDirection)
     {
+        if(!IsServer)
+        {
+            Debug.Log("interacting with health while not a server");
+            return;
+        }
+
         Vector3 KnockbackDirection = (transform.position - hitDirection).normalized * attackStats.KnockbackMult;
 
         //transform.position += KnockbackDirection * KnockbackMult;
@@ -81,9 +88,16 @@ public class Health_BaseClass : MonoBehaviour, I_Dammageable, I_HitObject
         HealthGetSet =  DamageValue * -1;
     }
 
+    [Rpc(SendTo.ClientsAndHost)]
+    protected virtual void DamageEffect_PermRPC()
+    {
+        
+        StartCoroutine(DamageEffect());
+    }
+    
+
     protected virtual IEnumerator DamageEffect()
     {
-
         if(spriteRenderer == null)
         {
             spriteRenderer = GetComponent<SpriteRenderer>();

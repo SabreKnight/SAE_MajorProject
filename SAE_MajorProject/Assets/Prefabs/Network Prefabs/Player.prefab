@@ -379,7 +379,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
   NetworkAnimatorExpanded: 0
-  AuthorityMode: 1
+  AuthorityMode: 0
   m_Animator: {fileID: 7652082864427269922}
   TransitionStateInfoList: []
   AnimatorParameterEntries:
