@@ -9,7 +9,8 @@ public class MultiplayerManager : NetworkBehaviour
 
     [SerializeField] private NetworkObject playerNetPrefab;
     [SerializeField] private List<NetworkObject> playerobjectList = new List<NetworkObject>();
-    [SerializeField] private Vector3 SpawnLocation;
+    [SerializeField] private float SpawnLocationVariance = 3;
+    private Vector3 BaseSpawnLocation = Vector3.zero;
 
     // upon the network being created
     public override void OnNetworkSpawn()
@@ -40,6 +41,10 @@ public class MultiplayerManager : NetworkBehaviour
 
     private void SpawnPlayer(ulong ClientID)
     {
+        float randX = Random.Range(-SpawnLocationVariance, SpawnLocationVariance);
+        float randY = Random.Range(-SpawnLocationVariance, SpawnLocationVariance);
+
+        Vector3 SpawnLocation = BaseSpawnLocation + new Vector3(randX, randY, 0f);
         // creates new game object
         NetworkObject newPlayer = Instantiate(playerNetPrefab, SpawnLocation, Quaternion.identity);
         // assigned game object to player

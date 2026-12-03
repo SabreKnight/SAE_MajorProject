@@ -1,7 +1,5 @@
 using UnityEngine;
-#if UNITY_EDITOR
 using UnityEditor;
-#endif
 using System.Collections.Generic;
 using System.Collections;
 using System.Linq;
@@ -32,7 +30,7 @@ public class ItemDatabaseEditor : EditorWindow
 
     void DisplayFields()
     {
-        Item TempCurrentItemType = (Item)EditorGUILayout.ObjectField("Current Item Type", CurrentItemType, typeof(Item), true);
+        Item TempCurrentItemType = (Item )EditorGUILayout.ObjectField("Current Item Type", CurrentItemType, typeof(Item), true);
 
         if(TempCurrentItemType != CurrentItemType)
         {
@@ -73,6 +71,7 @@ public class ItemDatabaseEditor : EditorWindow
             itemDataBase.ItemDatabaseList.Add(currentItemName, CurrentItemType);
             #if UNITY_EDITOR
                 EditorUtility.SetDirty(itemDataBase);
+                AssetDatabase.SaveAssets();
             #endif
         }
     }
@@ -85,6 +84,7 @@ public class ItemDatabaseEditor : EditorWindow
             Debug.Log("Item Has been removed");
             #if UNITY_EDITOR
                 EditorUtility.SetDirty(itemDataBase);
+                AssetDatabase.SaveAssets();
             #endif
             return;
         }
@@ -97,7 +97,7 @@ public class ItemDatabaseEditor : EditorWindow
     void ShowItems()
     {
 
-        if(ItemDatabase_Static.itemDataBase == null || itemDataBase == null )
+        if(itemDataBase == null )
         {
             EditorGUILayout.LabelField("Cant find database");
             Debug.Log("Cannot fidn database");

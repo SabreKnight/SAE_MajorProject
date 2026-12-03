@@ -5,10 +5,10 @@ using Unity.VisualScripting;
 
 public class ItemDropPool : NetworkBehaviour
 {
-    private List<PickUpItem> itemDropPoolList = new List<PickUpItem>();
+    [SerializeField] private List<PickUpItem> itemDropPoolList;
 
     // must be done via the server
-    public NetworkObject GetItemDropFunction(Vector2 dropLocation)
+    public NetworkObject GetItemDropFunction(Vector3 DropLocation)
     {
         if(!IsServer)
         {
@@ -23,6 +23,7 @@ public class ItemDropPool : NetworkBehaviour
         else
         {
             NetworkObject netObj = dropitem.GetComponent<NetworkObject>();
+            netObj.transform.position = DropLocation;
             return netObj; // swap this for final references
         }
     }

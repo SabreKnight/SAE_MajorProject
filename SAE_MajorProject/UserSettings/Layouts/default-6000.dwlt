@@ -192,8 +192,8 @@ MonoBehaviour:
     y: 0
     width: 288.8
     height: 420
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 226}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 15}
   m_Panes:
   - {fileID: 15}
@@ -272,8 +272,8 @@ MonoBehaviour:
     y: 0
     width: 786.4
     height: 296.8
-  m_MinSize: {x: 100, y: 100}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 101, y: 126}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 20}
   m_Panes:
   - {fileID: 20}
@@ -324,8 +324,8 @@ MonoBehaviour:
     y: 0
     width: 308.80005
     height: 716.8
-  m_MinSize: {x: 275, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 276, y: 76}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 21}
   m_Panes:
   - {fileID: 21}
@@ -353,8 +353,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Project\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 786.4
-    y: 499.2
+    x: 787.4
+    y: 24
     width: 438.79993
     height: 270.8
   m_SerializedDataModeController:
@@ -399,7 +399,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 21.200012}
     m_SelectedIDs: 42fb0000
     m_LastClickedID: 64322
-    m_ExpandedIDs: 00000000a4fa0000a6fa0000a8fa0000aafa0000acfa0000b0fa0000b2fa000054fb000056fb000064fb0000
+    m_ExpandedIDs: 00000000fefa000000fb000002fb000004fb000006fb000008fb00000afb00000cfb00000efb0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -428,7 +428,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000a4fa0000a6fa0000a8fa0000aafa0000acfa0000aefa0000b0fa0000b2fa0000
+    m_ExpandedIDs: 00000000fefa000000fb000002fb000004fb000006fb000008fb00000afb00000cfb00000efb0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -460,18 +460,18 @@ MonoBehaviour:
     m_ExpandedInstanceIDs: c62300000e670000fc640000f86c0000666400004e7a00008c6f0000a46c00003a7e00007ce500009ee5000068e700006aa40000fe7300000e7400005e6b0000586b00004e62000082620000aa61000000000000fa45010094200100a6230100ac23010050b6000062b600006eb60000a2b7000020b90000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
-      m_Name: Player
-      m_OriginalName: Player
+      m_Name: 
+      m_OriginalName: 
       m_EditFieldRect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 0
         height: 0
-      m_UserData: 63404
+      m_UserData: 0
       m_IsWaitingForDelay: 0
       m_IsRenaming: 0
-      m_OriginalEventType: 0
+      m_OriginalEventType: 11
       m_IsRenamingFilename: 1
       m_TrimLeadingAndTrailingWhitespace: 0
       m_ClientGUIView: {fileID: 12}
@@ -508,7 +508,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 79.200005
+    y: 24
     width: 287.8
     height: 394
   m_SerializedDataModeController:
@@ -573,8 +573,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Scene\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 288.80002
-    y: 79.200005
+    x: 289.8
+    y: 24
     width: 936.39996
     height: 394
   m_SerializedDataModeController:
@@ -1568,7 +1568,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 499.2
+    y: 24
     width: 785.4
     height: 270.8
   m_SerializedDataModeController:
@@ -1603,8 +1603,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1227.2001
-    y: 79.200005
+    x: 1228.2
+    y: 24
     width: 307.80005
     height: 690.8
   m_SerializedDataModeController:

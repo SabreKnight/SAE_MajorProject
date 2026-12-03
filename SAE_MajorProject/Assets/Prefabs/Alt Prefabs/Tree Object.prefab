@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4063404878299303537}
   - component: {fileID: 1629451102905748701}
   - component: {fileID: 1118571315136105512}
+  - component: {fileID: 2336144484010225292}
   - component: {fileID: 3964715819461657617}
   m_Layer: 3
   m_Name: Tree Object
@@ -126,6 +127,33 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: -0.17}
   m_Size: {x: 0.35, y: 0.48}
   m_Direction: 0
+--- !u!114 &2336144484010225292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037140451680694801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GlobalObjectIdHash: 3567371478
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &3964715819461657617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,6 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cde74997951d50a4b8745d6510ce14a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
   hitPoints: 10
   maxhitPoints: 10
   effectorTool: {fileID: 11400000, guid: 111e179b7947122469dc349089be4f37, type: 2}

@@ -36,7 +36,7 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
         }
     }
 
-    [Rpc(SendTo.Server)]
+   
     public void LeftClick_Rpc()
     {
         if(helditem == null || ToolBehaviourManagerObject == null)  // checks if there is an object and tool behaviour to use

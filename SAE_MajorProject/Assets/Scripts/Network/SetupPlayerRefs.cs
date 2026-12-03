@@ -3,10 +3,15 @@ using UnityEngine;
 
 public class SetupPlayerRefs : NetworkBehaviour
 {
+    [SerializeField] private InventoryManager inventory;
     [SerializeField] private PlayerHealth playerHealthRef;
     [SerializeField] private InteractionManager playerInteractionManager;
 
-    private void OnEnable()
+    void OnEnable()
+    {
+        CheckRefs();        
+    }
+    private void CheckRefs()
     {
         if(playerHealthRef == null)
         {
@@ -16,6 +21,11 @@ public class SetupPlayerRefs : NetworkBehaviour
         if(playerInteractionManager == null)
         {
             playerInteractionManager = GetComponent<InteractionManager>();
+        }
+
+        if(inventory == null)
+        {
+            inventory = GetComponent<InventoryManager>();
         }
     }
 
@@ -27,9 +37,12 @@ public class SetupPlayerRefs : NetworkBehaviour
             Debug.Log("attempting to assign owner references on object that isn't owned by client");
             return;
         }
+        CheckRefs();
 
         playerHealthRef.SetupHealthUI();
         playerInteractionManager.SetGridref();
+
+        GameManager.Instance.UIManagerSingleton.EnableUI(inventory);
 
     }
 

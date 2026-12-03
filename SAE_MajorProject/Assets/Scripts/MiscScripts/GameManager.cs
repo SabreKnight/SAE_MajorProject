@@ -4,6 +4,7 @@ using Unity.Netcode;
 public class GameManager : NetworkBehaviour
 {
     public static GameManager Instance { get; private set; }
+
     public InputManager_Cont inputController;
     public UIManager UIManagerSingleton;
     public AudioManager audioManagerSingleton;
@@ -11,6 +12,8 @@ public class GameManager : NetworkBehaviour
     public NetworkObject Playerobj;
     public SceneChanger sceneChanger;
     public PlayerRespawn playerRespawn;
+    public ItemDataBase_Scriptable itemDataBase;
+    public ItemDropPool itemDropPool;
 
     private void Awake()
     {
@@ -48,6 +51,11 @@ public class GameManager : NetworkBehaviour
         if(sceneChanger == null)
         {
             sceneChanger = SceneChanger.FindFirstObjectByType<SceneChanger>();
+        }
+
+        if(itemDropPool == null)
+        {
+            itemDropPool = ItemDropPool.FindFirstObjectByType<ItemDropPool>();
         }
     }
 

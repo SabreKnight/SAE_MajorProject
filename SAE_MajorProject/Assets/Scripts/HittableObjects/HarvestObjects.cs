@@ -1,9 +1,10 @@
 using System.Collections;
+using Unity.Netcode;
 using UnityEditor;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
-public class HarvestObjects : MonoBehaviour, I_HitObject
+public class HarvestObjects : NetworkBehaviour, I_HitObject
 {
     
     [SerializeField] private float hitPoints = 10;
@@ -33,26 +34,46 @@ public class HarvestObjects : MonoBehaviour, I_HitObject
         }
         
         Debug.Log(this.gameObject + " took: " + damage + " damage from: " + tool.ItemName);
+
+        DamageServer_Rpc(damage);
+    }
+
+    [Rpc(SendTo.Server, Delivery = RpcDelivery.Reliable)]
+    private void DamageServer_Rpc(float damage)
+    {
         hitPoints -= damage;
 
         if(hitPoints <= 0)
         {
-            Harvest();
+            Harvest_Rpc();
         }
     }
 
-    private void Harvest()
+    [Rpc(SendTo.Server, Delivery = RpcDelivery.Reliable)]
+    private void Harvest_Rpc()
     {
+        if(!IsServer)
+        {
+            return;
+        }
+        
         int dropAmount = Random.Range(baseDropAmount - randDropVariation, baseDropAmount + randDropVariation);
         InstantiatedItem dropItem = new InstantiatedItem(itemDrop, dropAmount);
         
-        GameObject DropObject = new GameObject("HarvestDrops", typeof(PickUpItem));
+        NetworkObject DropObject = GameManager.Instance.itemDropPool.GetItemDropFunction(transform.position);
+
         int dropDirection = ((int)Random.Range(0,2) * 2) - 1;
         DropObject.GetComponent<PickUpItem>().SetupObject(dropItem, dropDirection, transform.position);
 
         Debug.Log(this.gameObject + " was harvested and dropped: " + dropAmount + " of " + itemDrop.ItemName);
 
         AnalyticsManager.Instance.harvestCount ++;
+        RegenNetwork_Rpc();
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void RegenNetwork_Rpc()
+    {
         StartCoroutine(RegenerationMethod());
     }
 
@@ -68,6 +89,13 @@ public class HarvestObjects : MonoBehaviour, I_HitObject
 
         coll.enabled = true;
         SR.enabled = true;
+
+        Regen_Rpc();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void Regen_Rpc()
+    {
         hitPoints = maxhitPoints;
     }
 

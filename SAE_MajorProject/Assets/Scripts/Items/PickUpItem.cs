@@ -14,7 +14,7 @@ public class PickUpItem : NetworkBehaviour
     [SerializeField] private float CooldownTimer = 2f;
     public DropPickUpState currentDropState;
 
-    private SpriteRenderer spriteRenderer;
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header ("Drop Animation")]
 
@@ -37,6 +37,11 @@ public class PickUpItem : NetworkBehaviour
 
     void Update()
     {
+        if(!IsServer)
+        {
+            return;
+        }
+
         if(currentDropState == DropPickUpState.grabbing)
         {
             if(playerRef == null)
@@ -65,7 +70,7 @@ public class PickUpItem : NetworkBehaviour
         {
             if(collider != null && collider.gameObject.CompareTag("Player"))
             {
-                playerRef = collider.gameObject.GetComponent<Unity.Netcode.NetworkObject>();
+                playerRef = collider.gameObject.GetComponent<NetworkObject>();
                 Debug.Log("Player object located: " + playerRef);
             }
         }
@@ -109,9 +114,9 @@ public class PickUpItem : NetworkBehaviour
     [Rpc (SendTo.ClientsAndHost)]
     private void NetworkPickup_Rpc(NetworkObjectReference playerObjRef)
     {
-        NetworkObject playersubRef = playerObjRef;
+        playerRef = playerObjRef;
 
-        if(!playersubRef.IsOwner)
+        if(!playerRef.IsOwner)
         {
             Debug.Log("attempting to pick up on wrong client");
             return;
@@ -128,7 +133,7 @@ public class PickUpItem : NetworkBehaviour
             }
             else
             {
-                DeactivateObject();
+                DeactivateObject_Rpc();
             }
         
     }
@@ -142,12 +147,8 @@ public class PickUpItem : NetworkBehaviour
         
         transform.position = Vect;
         instantiatedItemRef = newitem;
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        if(spriteRenderer == null)
-        {
-            spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
-        }
-        spriteRenderer.sprite = instantiatedItemRef.itemType.inventorySprite;
+
+        ClientView_Rpc(instantiatedItemRef.itemType.ItemName, instantiatedItemRef.currentStackSize);
 
         if(dropdirection != 0)
         {
@@ -155,14 +156,34 @@ public class PickUpItem : NetworkBehaviour
         }
 
         StartCoroutine(DropAnimation());
-
     }
 
-    private void DeactivateObject()
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ClientView_Rpc(string itemName, int itemCount)
+    {
+        if(IsClient)
+        {
+            instantiatedItemRef.itemType = GameManager.Instance.itemDataBase.GetItemReference(itemName);
+            instantiatedItemRef.currentStackSize = itemCount;
+
+            if(spriteRenderer == null)
+            {
+                spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
+            }
+
+            spriteRenderer.sprite = instantiatedItemRef.itemType.inventorySprite;
+            Debug.Log("Changed item sprite on client");
+        }
+    }
+
+    [Rpc(SendTo.Everyone)]
+    public void DeactivateObject_Rpc()
     {
         currentDropState = DropPickUpState.deactive;
         playerRef = null;
         instantiatedItemRef = null;
+        spriteRenderer.sprite = null;
+
     }
 
     public enum DropPickUpState

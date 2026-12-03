@@ -12,3 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd085031511065344b0de779700e272f, type: 3}
   m_Name: ItemDatabase
   m_EditorClassIdentifier: 
+  ItemDatabaseList_NonKey:
+  - {fileID: 11400000, guid: 111e179b7947122469dc349089be4f37, type: 2}
+  - {fileID: 11400000, guid: 1a3d7cfb3e6ad794b83ed21784958be4, type: 2}
+  - {fileID: 11400000, guid: a9738a46f1b2e2a47b5b8a7dfeceee44, type: 2}
+  - {fileID: 11400000, guid: af5c911f039b919468bc770c74a4ceb6, type: 2}
+  - {fileID: 11400000, guid: f12724205e3027a499fcaa22ff04dda0, type: 2}
+  - {fileID: 11400000, guid: 6505956543f65574e852894c8ce47e2d, type: 2}

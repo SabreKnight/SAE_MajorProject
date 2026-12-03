@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 541099392853691145}
   - component: {fileID: 771232247190334725}
   - component: {fileID: 2521157702723739763}
+  - component: {fileID: 1122953023082923327}
   - component: {fileID: 4075032753435970979}
   - component: {fileID: 2415920369824869309}
   - component: {fileID: 7652082864427269922}
@@ -273,12 +274,99 @@ MonoBehaviour:
   hitMarker: {fileID: 912288457493546076}
   hitMarkerPosition: {x: 0, y: 0}
   grid: {fileID: 0}
-  inventory: {fileID: 0}
+  inventory: {fileID: 1122953023082923327}
   playerHealth: {fileID: 2415920369824869309}
   helditem: {fileID: 0}
   ToolBehaviourManagerObject: {fileID: 0}
   leftToolbehaviour: {fileID: 0}
   rightToolbehaviour: {fileID: 0}
+--- !u!114 &1122953023082923327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4240833154536108774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 994db9252067e014499b246b701cd0c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inventorySize: 10
+  InventoryList:
+  - itemType: {fileID: 11400000, guid: 111e179b7947122469dc349089be4f37, type: 2}
+    currentStackSize: 1
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  HotInventoryList:
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 1
+    selectedItemBool: 0
+    quotaCount: 0
+  - itemType: {fileID: 0}
+    currentStackSize: 0
+    HotInventoryIndex: 2
+    selectedItemBool: 0
+    quotaCount: 0
+  itemIndexOffset: 0
+  helditem:
+    itemType: {fileID: 11400000, guid: a9738a46f1b2e2a47b5b8a7dfeceee44, type: 2}
+    currentStackSize: 1
+    HotInventoryIndex: 0
+    selectedItemBool: 0
+    quotaCount: 0
 --- !u!70 &4075032753435970979
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -328,6 +416,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb30b1525b6ab714681c7a015a30fa3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
   spriteRenderer: {fileID: 8804041366297621659}
   BaseColour: {r: 1, g: 1, b: 1, a: 1}
   fullhealth: 10
@@ -406,6 +495,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
+  inventory: {fileID: 1122953023082923327}
   playerHealthRef: {fileID: 0}
   playerInteractionManager: {fileID: 0}
 --- !u!114 &1478662552726182343

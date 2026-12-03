@@ -34,8 +34,10 @@ public class UIManager : MonoBehaviour
     private bool OpenInventoryBool = true;
     private bool OpenMenuBool = false;
 
-    public void OnEnable()
+    public void EnableUI(InventoryManager inventoryreference)
     {
+        Debug.Log("Enabling UI as client Player has Spawned in");
+        inventory = inventoryreference;
         SetUpPanel();
     }
     
