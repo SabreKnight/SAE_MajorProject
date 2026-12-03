@@ -84,6 +84,12 @@ public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
 
         float DamageValue = attackStats.CalculateAttack(1f);
         Debug.Log(this.gameObject + " took: " + DamageValue + " damage");
+        CharDamage_Rpc(DamageValue);
+    }
+
+    [Rpc(SendTo.Server)]
+    protected virtual void CharDamage_Rpc(float DamageValue)
+    {
         StartCoroutine(InvulTimer());
         HealthGetSet =  DamageValue * -1;
     }
@@ -91,7 +97,6 @@ public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
     [Rpc(SendTo.ClientsAndHost)]
     protected virtual void DamageEffect_PermRPC()
     {
-        
         StartCoroutine(DamageEffect());
     }
     
@@ -131,7 +136,7 @@ public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
         Debug.Log(this.gameObject + " character has died, sending to death manager: ");
 
         GetComponent<SpriteRenderer>().enabled = false;
-        Dropitem();
+        Dropitem_Rpc();
         if(enemyActionManager != null)
         {
             enemyActionManager.ChangeState(3);    
@@ -142,13 +147,14 @@ public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
         charManagerRef.CharacterDied(this);
     }
 
-    protected virtual void Dropitem()
+    [Rpc(SendTo.Server)]
+    protected virtual void Dropitem_Rpc()
     {
-        if(DeathDrop != null)
+        if(DeathDrop != null && IsServer)
         {
             int newdropAmount = Random.Range(DropAmount - randDropVariation, DropAmount + randDropVariation);
             InstantiatedItem dropitem = new InstantiatedItem(DeathDrop, DropAmount);
-            GameObject DropObject = new GameObject("Loot", typeof(PickUpItem));
+            NetworkObject DropObject = GameManager.Instance.itemDropPool.GetItemDropFunction(transform.position);
             int dropDirection = ((int)Random.Range(0,2) * 2) - 1;
             DropObject.GetComponent<PickUpItem>().SetupObject(dropitem, dropDirection, transform.position);
         }

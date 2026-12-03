@@ -36,7 +36,7 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
         }
     }
 
-   
+    [Rpc(SendTo.Server)]
     public void LeftClick_Rpc()
     {
         if(helditem == null || ToolBehaviourManagerObject == null)  // checks if there is an object and tool behaviour to use
@@ -197,8 +197,11 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
         
     }
 
-    public void SetheldObject(Item newHeld)
+    [Rpc(SendTo.Everyone)]
+    public void SetheldObject_Rpc(string itemName)
     {
+        Item newHeld = GameManager.Instance.itemDataBase.GetItemReference(itemName);
+
         Debug.Log("attempting to set new held object in interaction window");
         if(newHeld == helditem)
         {

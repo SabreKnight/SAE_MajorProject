@@ -116,13 +116,12 @@ public class PickUpItem : NetworkBehaviour
     {
         playerRef = playerObjRef;
 
-        if(!playerRef.IsOwner)
-        {
-            Debug.Log("attempting to pick up on wrong client");
-            return;
-        }
+        Debug.Log("");
 
-        int returnvalue = playerRef.GetComponent<InteractionManager>().inventory.AddItemToInventory(instantiatedItemRef);
+        if(playerRef.IsOwner)
+        {
+            int returnvalue = playerRef.GetComponent<InteractionManager>().inventory.AddItemToInventory(instantiatedItemRef);
+            
 
             if(returnvalue > 0)
             {
@@ -135,6 +134,7 @@ public class PickUpItem : NetworkBehaviour
             {
                 DeactivateObject_Rpc();
             }
+        }
         
     }
 
@@ -181,7 +181,7 @@ public class PickUpItem : NetworkBehaviour
     {
         currentDropState = DropPickUpState.deactive;
         playerRef = null;
-        instantiatedItemRef = null;
+        instantiatedItemRef = new InstantiatedItem();
         spriteRenderer.sprite = null;
 
     }

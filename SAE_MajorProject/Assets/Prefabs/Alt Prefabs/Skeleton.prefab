@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 48170296866531172}
   - component: {fileID: 8271066292580730457}
-  - component: {fileID: 4871981711888073181}
   - component: {fileID: 134315880804192291}
+  - component: {fileID: 4871981711888073181}
   - component: {fileID: 819032345222690315}
   - component: {fileID: 9220171234327556477}
   - component: {fileID: 8298457680174307019}
@@ -100,31 +100,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &4871981711888073181
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3593684623153017153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a30acaef088807546be9072b03002315, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spriteRenderer: {fileID: 8271066292580730457}
-  BaseColour: {r: 1, g: 1, b: 1, a: 1}
-  fullhealth: 10
-  health: 10
-  KnockbackMult: 1
-  DeathCoolDown: 1
-  DeathDrop: {fileID: 11400000, guid: 1a3d7cfb3e6ad794b83ed21784958be4, type: 2}
-  DropAmount: 5
-  randDropVariation: 3
-  enemyActionManager: {fileID: 819032345222690315}
-  InvultimerCount: 0.2
-  invulCurrentTime: 0
-  invulBool: 0
 --- !u!114 &134315880804192291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152,6 +127,32 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &4871981711888073181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3593684623153017153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a30acaef088807546be9072b03002315, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  spriteRenderer: {fileID: 8271066292580730457}
+  BaseColour: {r: 1, g: 1, b: 1, a: 1}
+  fullhealth: 10
+  health: 10
+  KnockbackMult: 1
+  DeathCoolDown: 1
+  DeathDrop: {fileID: 11400000, guid: 1a3d7cfb3e6ad794b83ed21784958be4, type: 2}
+  DropAmount: 5
+  randDropVariation: 3
+  enemyActionManager: {fileID: 819032345222690315}
+  InvultimerCount: 0.2
+  invulCurrentTime: 0
+  invulBool: 0
 --- !u!114 &819032345222690315
 MonoBehaviour:
   m_ObjectHideFlags: 0

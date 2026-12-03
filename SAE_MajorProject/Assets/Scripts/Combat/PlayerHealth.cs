@@ -56,7 +56,7 @@ public class PlayerHealth : Health_BaseClass
         }
     }
 
-    [Rpc(SendTo.Owner)]
+    [Rpc(SendTo.ClientsAndHost)]
     private void HealthUpdateText_Rpc(float heal)
     {
         if(IsOwner)

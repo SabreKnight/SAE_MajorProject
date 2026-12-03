@@ -2,8 +2,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 using System.Data.Common;
+using Unity.Netcode;
 
-public class InventoryManager : MonoBehaviour
+public class InventoryManager : NetworkBehaviour
 {
     // allows quick lookup of items based on name to get their index in the list
     private Dictionary<Item, int[]> InventoryLookup = new Dictionary<Item, int[]>();
@@ -353,7 +354,7 @@ public class InventoryManager : MonoBehaviour
     {
         //Debug.Log("Setting held object in inventory to: " + HotInventoryList[itemIndexOffset]);
         helditem = HotInventoryList[itemIndexOffset];
-        GameManager.Instance.inputController.interactionScript.SetheldObject(helditem.itemType);
+        GameManager.Instance.inputController.interactionScript.SetheldObject_Rpc(helditem.itemType.ItemName);
     }
 
     #endregion
