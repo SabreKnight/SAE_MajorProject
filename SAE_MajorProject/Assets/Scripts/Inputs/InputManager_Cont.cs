@@ -137,7 +137,7 @@ public class InputManager_Cont : MonoBehaviour
 
     private void UpdateModel()
     {
-        interactionScript.MoveHitmarker(TrueLookdirection);
+        interactionScript.MoveHitmarker_Rpc(TrueLookdirection);
     }
     
     private void InventoryToggle()

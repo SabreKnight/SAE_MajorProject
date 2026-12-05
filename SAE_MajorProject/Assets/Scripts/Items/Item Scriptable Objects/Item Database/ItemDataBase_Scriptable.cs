@@ -11,6 +11,11 @@ public class ItemDataBase_Scriptable : ScriptableObject
 
     public Item GetItemReference(string itemName)
     {
+        if(string.IsNullOrEmpty(itemName) || itemName == "null")
+        {
+            return null;
+        }
+
         if(ItemDatabaseList == null)
         {
             Debug.Log("No dictionary reference found, creating a new dictionary");

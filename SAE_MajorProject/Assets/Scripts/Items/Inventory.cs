@@ -13,12 +13,14 @@ public class InventoryManager : NetworkBehaviour
     [HideInInspector] public int inventorySize = 10;
     public List<InstantiatedItem> InventoryList = new List<InstantiatedItem>();
     public List<InstantiatedItem> HotInventoryList = new List<InstantiatedItem>();
+    public InteractionManager interactionScript;
     private int hotListsize = 3;
     public int itemIndexOffset = 0;
     public InstantiatedItem helditem;
 
     private void Awake()
     {
+        
         UpdateLookup();
     }
 
@@ -72,6 +74,8 @@ public class InventoryManager : NetworkBehaviour
         for(int I = 0 ; I < InventoryList.Count; I++) // goes through each item slot in the inventory
         {
             Item item = InventoryList[I].itemType;
+
+
             if(item != null)
             {
                 if(InventoryLookup.ContainsKey(item))
@@ -119,7 +123,7 @@ public class InventoryManager : NetworkBehaviour
                 text += index + ", ";
             }
 
-            //Debug.Log(text);
+            Debug.Log(text);
         }
     }
 
@@ -252,6 +256,7 @@ public class InventoryManager : NetworkBehaviour
             item.currentStackSize = 0;
             if(item == helditem)
             {
+                Debug.Log("Nullifying Held Object");
                 helditem = null;
             }
         }
@@ -261,6 +266,7 @@ public class InventoryManager : NetworkBehaviour
             item.currentStackSize -= removeAmount;
         }
 
+        UpdateLookup();
         Debug.Log("Enough items in single stack: ");
         GameManager.Instance.UIManagerSingleton.UpdatePanels();
         return true;
@@ -334,8 +340,10 @@ public class InventoryManager : NetworkBehaviour
         SetHeldItem();
     }
 
-    public void ScrollHotItems(float scrollValue)
+    [Rpc(SendTo.Everyone)]
+    public void ScrollHotItems_Rpc(float scrollValue)
     {
+        
         itemIndexOffset -= (int)scrollValue;
 
         if(itemIndexOffset >= HotInventoryList.Count)
@@ -350,11 +358,58 @@ public class InventoryManager : NetworkBehaviour
         SetHeldItem();
     }
 
+    public void SyncNetworkhotlists()
+    {
+        if(!IsOwner || IsServer)
+        {
+            return;
+        }
+
+        for(int I = 0; I < HotInventoryList.Count; I++)
+        {
+            InstantiatedItem Hotitem = HotInventoryList[I];
+            if(Hotitem.itemType == null)
+            {
+                SyncHotItem_Rpc(I);
+                continue;
+            }
+
+            string ItemName = Hotitem.itemType.ItemName;
+            int currentStackSize = Hotitem.currentStackSize;
+            SyncHotItem_Rpc(ItemName, currentStackSize, I);
+        }
+    }
+
+    [Rpc(SendTo.Server)]
+    private void SyncHotItem_Rpc(string ItemName, int currentStackSize, int HotInventoryIndex)
+    {
+        Item hotitemType = GameManager.Instance.itemDataBase.GetItemReference(ItemName);
+        HotInventoryList[HotInventoryIndex] = new InstantiatedItem(hotitemType, currentStackSize, HotInventoryIndex);
+    }
+
+    [Rpc(SendTo.Server)]
+    private void SyncHotItem_Rpc(int HotInventoryIndex)
+    {
+        //Item hotitemType = GameManager.Instance.itemDataBase.GetItemReference(ItemName);
+        HotInventoryList[HotInventoryIndex] = new InstantiatedItem(HotInventoryIndex);
+    }
+
     private void SetHeldItem()
     {
-        //Debug.Log("Setting held object in inventory to: " + HotInventoryList[itemIndexOffset]);
+        SyncNetworkhotlists();
+        Debug.Log("Setting held object in inventory to: " + HotInventoryList[itemIndexOffset]);
         helditem = HotInventoryList[itemIndexOffset];
-        GameManager.Instance.inputController.interactionScript.SetheldObject_Rpc(helditem.itemType.ItemName);
+        string str = string.Empty;
+        if(helditem.itemType == null)
+        {
+            str = "null";
+        }
+        else
+        {
+            str = helditem.itemType.ItemName;
+        }
+
+        interactionScript.SetheldObject_Rpc(str);
     }
 
     #endregion

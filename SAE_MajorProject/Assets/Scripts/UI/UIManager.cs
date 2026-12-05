@@ -210,7 +210,8 @@ public class UIManager : MonoBehaviour
     
     public void ScrollHotInventory(float scrollValue)
     {
-        inventory.ScrollHotItems(scrollValue);
+        //inventory.SyncNetworkhotlists();
+        inventory.ScrollHotItems_Rpc(scrollValue);
         UpdatePanels();
 
     }

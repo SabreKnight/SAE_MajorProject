@@ -40,14 +40,15 @@ public class SetupPlayerRefs : NetworkBehaviour
         CheckRefs();
 
         playerHealthRef.SetupHealthUI();
-        playerInteractionManager.SetGridref();
-
+        //playerInteractionManager.SetGridref();
+        inventory.interactionScript = playerInteractionManager;
         GameManager.Instance.UIManagerSingleton.EnableUI(inventory);
 
     }
 
-    public void AssignAllClientReferences()
+    [Rpc(SendTo.Server)]
+    public void AssignAllClientReferences_Rpc()
     {
-        
+        inventory.interactionScript = playerInteractionManager;
     }
 }

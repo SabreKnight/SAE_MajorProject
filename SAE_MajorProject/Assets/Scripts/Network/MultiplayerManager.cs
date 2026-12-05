@@ -52,6 +52,9 @@ public class MultiplayerManager : NetworkBehaviour
         playerobjectList.Add(newPlayer);
 
         newPlayer.GetComponent<SetupPlayerRefs>().AssignOwnerClientReferences_Rpc();
+        newPlayer.GetComponent<SetupPlayerRefs>().AssignAllClientReferences_Rpc();
+        
+        GameManager.Instance.ServerPlayerCount_Rpc();
         GameManager.Instance.SetupPlayerSpawn_Rpc(newPlayer);
     }
 

@@ -63,7 +63,7 @@ public class HarvestObjects : NetworkBehaviour, I_HitObject
         NetworkObject DropObject = GameManager.Instance.itemDropPool.GetItemDropFunction(transform.position);
 
         int dropDirection = ((int)Random.Range(0,2) * 2) - 1;
-        DropObject.GetComponent<PickUpItem>().SetupObject(dropItem, dropDirection, transform.position);
+        DropObject.GetComponent<PickUpItem>().SetupObject(dropItem, dropDirection);
 
         Debug.Log(this.gameObject + " was harvested and dropped: " + dropAmount + " of " + itemDrop.ItemName);
 

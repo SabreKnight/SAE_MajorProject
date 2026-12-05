@@ -31,9 +31,11 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
 
         if(!IsOwner)
         {
-            hitMarker.GetComponent<SpriteRenderer>().enabled = false;
-            Debug.Log("Hit marker deactivated on other clients");
+            //hitMarker.GetComponent<SpriteRenderer>().enabled = false;
+            //Debug.Log("Hit marker deactivated on other clients");
         }
+
+        SetGridref();
     }
 
     [Rpc(SendTo.Server)]
@@ -151,7 +153,8 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
         }
     }
 
-    public void MoveHitmarker(Vector2 LookDirection)
+    [Rpc(SendTo.Everyone)]
+    public void MoveHitmarker_Rpc(Vector2 LookDirection)
     {
         Vector3Int LookVectInt = (Vector3Int)Vector2Int.RoundToInt(LookDirection);
         Vector3Int hitVector =  grid.WorldToCell(this.gameObject.transform.position) + LookVectInt;
@@ -185,16 +188,26 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
             return;
         }
 
-        InstantiatedItem dropitem = new InstantiatedItem(helditem, inventory.helditem.currentStackSize);
-
-        if(inventory.RemoveItemFromInventory(inventory.helditem, dropitem.currentStackSize))
+        int currentStackSize = inventory.helditem.currentStackSize;
+        if(inventory.RemoveItemFromInventory(inventory.helditem, inventory.helditem.currentStackSize))
         {
-            //Debug.Log(dropitem.currentStackSize + " number of " + helditem.ItemName + " has been dropped by player");
-            GameObject DropObject = new GameObject("DroppedObject", typeof(PickUpItem));
-            DropObject.GetComponent<PickUpItem>().SetupObject(dropitem, Mathf.Sign(hitMarkerPosition.x - transform.position.x), transform.position);
-            Debug.Log(dropitem.currentStackSize + " number of " + helditem.ItemName + " has been dropped by player");
+            SpawnDrop_Rpc(currentStackSize);
+            inventory.SyncNetworkhotlists();
         }
         
+    }
+
+    [Rpc(SendTo.Server)]
+    private void SpawnDrop_Rpc(int currentStackSize)
+    {
+        if(IsServer)
+        {
+            NetworkObject DropObject = GameManager.Instance.itemDropPool.GetItemDropFunction(transform.position);
+            InstantiatedItem dropitem = new InstantiatedItem(helditem, currentStackSize);
+            
+            DropObject.GetComponent<PickUpItem>().SetupObject(dropitem, Mathf.Sign(hitMarkerPosition.x - transform.position.x));
+            Debug.Log(dropitem.currentStackSize + " number of " + helditem.ItemName + " has been dropped by player");
+        }
     }
 
     [Rpc(SendTo.Everyone)]
@@ -209,7 +222,7 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
             return;
         }
 
-        if(ToolBehaviourManagerObject != null)
+        if(ToolBehaviourManagerObject != null )
         {
             Debug.Log("removing tool behaviour: " + ToolBehaviourManagerObject);
             DestroyImmediate(ToolBehaviourManagerObject);
@@ -262,14 +275,14 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
 
     public void SetGridref()
     {
-        if(this.gameObject.GetComponent<NetworkObject>().IsOwner)
-        {
+        //if(this.gameObject.GetComponent<NetworkObject>().IsOwner)
+        //{
             grid = GameManager.Instance.UIManagerSingleton.playerGridRef;
-        }
-        else
-        {
+        //}
+        //else
+        //{
             Debug.Log("Attempting to assign grid reference to object not owned by client");
-        }
+        //}
     }
 
 }

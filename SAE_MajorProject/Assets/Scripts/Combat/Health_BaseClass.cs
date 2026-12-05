@@ -97,6 +97,7 @@ public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
     [Rpc(SendTo.ClientsAndHost)]
     protected virtual void DamageEffect_PermRPC()
     {
+        Debug.Log("Character took damage on client side");
         StartCoroutine(DamageEffect());
     }
     
@@ -156,7 +157,7 @@ public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
             InstantiatedItem dropitem = new InstantiatedItem(DeathDrop, DropAmount);
             NetworkObject DropObject = GameManager.Instance.itemDropPool.GetItemDropFunction(transform.position);
             int dropDirection = ((int)Random.Range(0,2) * 2) - 1;
-            DropObject.GetComponent<PickUpItem>().SetupObject(dropitem, dropDirection, transform.position);
+            DropObject.GetComponent<PickUpItem>().SetupObject(dropitem, dropDirection);
         }
     }
 

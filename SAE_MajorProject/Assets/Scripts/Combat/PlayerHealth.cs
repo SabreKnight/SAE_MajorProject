@@ -20,10 +20,6 @@ public class PlayerHealth : Health_BaseClass
     
     void Start()
     {
-        if(IsOwner)
-        {
-            HealthUpdateText_Rpc(health);
-        }
     }
 
     protected override float HealthGetSet
@@ -38,10 +34,9 @@ public class PlayerHealth : Health_BaseClass
             health += value;
             Mathf.Clamp(health, 0f, fullhealth);
 
-            if(healthIsOwner == true)
-            {
-                HealthUpdateText_Rpc(health);
-            }
+            
+            HealthUpdateText_Rpc(health);
+            
 
             if(value < 0)
             {
@@ -59,10 +54,11 @@ public class PlayerHealth : Health_BaseClass
     [Rpc(SendTo.ClientsAndHost)]
     private void HealthUpdateText_Rpc(float heal)
     {
-        if(IsOwner)
+        if(healthSlider != null && healthText != null)
         {
             healthSlider.value = heal;
             healthText.text = "Health: " + heal.ToString();
+            health = heal;
         }
     }
 

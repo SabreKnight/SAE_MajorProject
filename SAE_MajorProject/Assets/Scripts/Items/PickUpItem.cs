@@ -138,14 +138,13 @@ public class PickUpItem : NetworkBehaviour
         
     }
 
-    public void SetupObject(InstantiatedItem newitem, float dropdirection, Vector3 Vect)
+    public void SetupObject(InstantiatedItem newitem, float dropdirection)
     {
         if(!IsServer)
         {
             return;
         }
         
-        transform.position = Vect;
         instantiatedItemRef = newitem;
 
         ClientView_Rpc(instantiatedItemRef.itemType.ItemName, instantiatedItemRef.currentStackSize);

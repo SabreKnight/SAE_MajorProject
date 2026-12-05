@@ -1,20 +1,27 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
-public class ProgressObject : MonoBehaviour, I_InteractObject
+public class ProgressObject : NetworkBehaviour, I_InteractObject
 {
     [SerializeField] private UIManager UIManagerRef;
     private bool activeInteraction = false;
     [SerializeField] public List<QuotaClass> ProgressQuotaList;
     [SerializeField] public QuotaClass currentQuota;
     [SerializeField] private int currentQuestindex = 0;
-    private bool achievedQuota = false;
+    [SerializeField] private bool achievedQuota = false;
     private bool FinishList = false;
 
     private void OnEnable()
     {
         UIManagerRef = GameManager.Instance.UIManagerSingleton;
+    }
+
+    private void Start()
+    {
+        currentQuota = ProgressQuotaList[currentQuestindex];
+        //currentQuota.completedquotaArray = new List<bool>();
     }
 
     public bool InteractObjectMethod()
@@ -31,6 +38,7 @@ public class ProgressObject : MonoBehaviour, I_InteractObject
         {
             activeInteraction = false;
             DeactivateProgressObject();
+            ServerDeactivateProgressObject_Rpc();
             return false;
         }
     }
@@ -43,14 +51,20 @@ public class ProgressObject : MonoBehaviour, I_InteractObject
 
     private void DeactivateProgressObject()
     {
-        if(achievedQuota == true)
-        {
-            FinishCurrentQuota();
-        }
 
         Debug.Log("object De-activated");
-
         UIManagerRef.CloseInteractPanel();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void ServerDeactivateProgressObject_Rpc()
+    {
+        CheckQuotas();
+        if(achievedQuota == true)
+        {
+            achievedQuota = false;
+            FinishCurrentQuota();
+        }
     }
 
     private void SetQuest()
@@ -105,20 +119,31 @@ public class ProgressObject : MonoBehaviour, I_InteractObject
         GameManager.Instance.sceneChanger.ChangeScene(2);
     }
 
+    
     private void FinishCurrentQuota()
     {
-        Debug.Log("Giving quota rewards");
+        if(!IsServer)
+        {
+            return;
+        }
+
+        achievedQuota = false;
+        Debug.Log("Giving quota rewards X" + GameManager.Instance.PlayerCount);
 
         foreach(InstantiatedItem item in currentQuota.RewardItemList)
         {
-            GameObject DropObject = new GameObject("Progression reward: " + item.itemType.ItemName, typeof(PickUpItem));
-            int dropDirection = ((int)Random.Range(0,2) * 2) - 1;
-            DropObject.GetComponent<PickUpItem>().SetupObject(item , dropDirection, transform.position);
+            for(int I = 0; I < GameManager.Instance.PlayerCount; I++)
+            {
+
+                NetworkObject DropObject = GameManager.Instance.itemDropPool.GetItemDropFunction(transform.position);
+                int dropDirection = ((int)Random.Range(0,2) * 2) - 1;
+                DropObject.GetComponent<PickUpItem>().SetupObject(item , dropDirection);
+
+            }
         }
         
-        AnalyticsManager.Instance.MileStoneCompletionEvent(currentQuestindex);
-        currentQuota = null;
-        currentQuestindex ++;
+        //AnalyticsManager.Instance.MileStoneCompletionEvent(currentQuestindex);
+        UpdateQuotaValues_Rpc();
 
         if(currentQuestindex >= ProgressQuotaList.Count)
         {
@@ -126,9 +151,15 @@ public class ProgressObject : MonoBehaviour, I_InteractObject
         }
     }
 
+    [Rpc(SendTo.Everyone)]
+    private void UpdateQuotaValues_Rpc()
+    {
+        currentQuota = null;
+        currentQuestindex ++;
+    }
+
     public int DepositItem(InstantiatedItem item, int panelIndex)
     {
-
         InstantiatedItem Quotaitem = ProgressQuotaList[currentQuestindex].quotaitemList[panelIndex];
         if(item.itemType == Quotaitem.itemType)
         {
@@ -139,9 +170,8 @@ public class ProgressObject : MonoBehaviour, I_InteractObject
                 int leftover = Quotaitem.currentStackSize - Quotaitem.quotaCount;
                 Quotaitem.currentStackSize = Quotaitem.quotaCount;
                 currentQuota.completedquotaArray[panelIndex] = true;
-                CheckQuotas();
+                UpdateServerQuota_Rpc(panelIndex, Quotaitem.currentStackSize);
                 UIManagerRef.UI_InteractPanels[panelIndex].UpdatePanel(currentQuota.quotaitemList[panelIndex]);
-
                 Debug.Log("Quota has been fulfilled");
                 return leftover;
             }
@@ -157,8 +187,31 @@ public class ProgressObject : MonoBehaviour, I_InteractObject
         }
     }
 
+    [Rpc(SendTo.Server)]
+    private void UpdateServerQuota_Rpc(int panelIndex, int itemCount)
+    {
+        if(!IsServer)
+        {
+            return;
+        }
+
+        InstantiatedItem Quotaitem = ProgressQuotaList[currentQuestindex].quotaitemList[panelIndex];
+        Quotaitem.currentStackSize = itemCount;
+        if(Quotaitem.currentStackSize >= Quotaitem.quotaCount)
+        {
+            currentQuota.completedquotaArray[panelIndex] = true;
+            CheckQuotas();
+        }
+
+    }
+
     private void CheckQuotas()
     {
+        if(!IsServer)
+        {
+            return;
+        }
+
         foreach(bool check in currentQuota.completedquotaArray)
         {
             if(check == false)

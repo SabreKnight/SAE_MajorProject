@@ -41,6 +41,11 @@ IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler, IDropHan
         iconimage.sprite = instantiatedItem.itemType.inventorySprite;
         iconimage.color = Color.white;
 
+        if(instantiatedItem.itemType == null)
+        {
+            SelectedBool = false;
+        }
+
         if(panelType == PanelType.OwnedPanel)
         {
             BoolgetSet = instantiatedItem.selectedItemBool;

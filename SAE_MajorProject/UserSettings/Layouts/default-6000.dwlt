@@ -399,7 +399,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 21.200012}
     m_SelectedIDs: 42fb0000
     m_LastClickedID: 64322
-    m_ExpandedIDs: 00000000fefa000000fb000002fb000004fb000006fb000008fb00000afb00000cfb00000efb0000
+    m_ExpandedIDs: 
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -428,7 +428,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000fefa000000fb000002fb000004fb000006fb000008fb00000afb00000cfb00000efb0000
+    m_ExpandedIDs: 
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 

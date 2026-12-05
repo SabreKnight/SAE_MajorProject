@@ -14,6 +14,7 @@ public class GameManager : NetworkBehaviour
     public PlayerRespawn playerRespawn;
     public ItemDataBase_Scriptable itemDataBase;
     public ItemDropPool itemDropPool;
+    public int PlayerCount = 0;
 
     private void Awake()
     {
@@ -76,6 +77,19 @@ public class GameManager : NetworkBehaviour
         {
             Debug.Log("player object is attempting to link to game manager, but is not owned by this client");
         }
+    }
+
+    [Rpc(SendTo.Server)]
+    public void ServerPlayerCount_Rpc()
+    {
+        PlayerCount ++;
+        ClientPlayerCount_Rpc(PlayerCount);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ClientPlayerCount_Rpc(int count)
+    {
+        PlayerCount = count;
     }
 
 #endregion
