@@ -35,6 +35,7 @@ public class SceneChanger : MonoBehaviour
 
     public void QuitGame()
     {
-        AnalyticsManager.Instance.FinalStats(true);
+        //AnalyticsManager.Instance.FinalStats(true);
+        Application.Quit();  
     }
 }

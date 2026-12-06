@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class AudioManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class AudioManager : MonoBehaviour
     public AudioSource audioSource;
     [SerializeField] private float pitchVariance = 0.15f;
     private string currentTrack = "Base";
+    [SerializeField] private Slider volumeSlider;
 
     public void OnEnable()
     {
@@ -90,6 +92,11 @@ public class AudioManager : MonoBehaviour
             audioSource.pitch = 1f;
         }
         
+    }
+
+    public void EditVolume()
+    {
+        audioSource.volume = volumeSlider.value;
     }
 }
 

@@ -122,6 +122,11 @@ public class ProgressObject : NetworkBehaviour, I_InteractObject
     
     private void FinishCurrentQuota()
     {
+        if(IsClient)
+        {
+            GameManager.Instance.audioManagerSingleton.PlayAudio("Victory", false);
+        }
+
         if(!IsServer)
         {
             return;

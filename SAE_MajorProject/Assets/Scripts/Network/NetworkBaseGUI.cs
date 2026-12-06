@@ -32,12 +32,10 @@ public class NetworkBaseGUI : MonoBehaviour
     }
     private void StartButtons()
     {
-        //GuiLayout.TextField();
-        if (GUILayout.Button("Host")) NetworkManager.Singleton.StartHost();
-        if (GUILayout.Button("Client")) NetworkManager.Singleton.StartClient();
-        if (GUILayout.Button("Server")) NetworkManager.Singleton.StartServer();
 
-        GUILayout.Space(20);
+        //NonRelay();
+
+        //GUILayout.Space(20);
 
         GUILayout.Label("JoinCode:");
         joinCode = GUILayout.TextField(joinCode);
@@ -52,6 +50,13 @@ public class NetworkBaseGUI : MonoBehaviour
         {
             multman.StartClientWithRelay(joinCode);
         }
+    }
+
+    public void NonRelay()
+    {
+        if (GUILayout.Button("Host")) NetworkManager.Singleton.StartHost();
+        if (GUILayout.Button("Client")) NetworkManager.Singleton.StartClient();
+        if (GUILayout.Button("Server")) NetworkManager.Singleton.StartServer();
     }
 
     private void StatusLabels()

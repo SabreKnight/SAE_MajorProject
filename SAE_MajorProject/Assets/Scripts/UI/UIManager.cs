@@ -234,6 +234,19 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    [Header("Unnecessary Toggle")]
+    [SerializeField] private bool UnneccessaryTogglebool;
+    [SerializeField] private List<GameObject> UnneccessaryToggleList;
+
+    public void UnneccessaryToggle()
+    {
+        UnneccessaryTogglebool = !UnneccessaryTogglebool;
+        foreach(GameObject item in UnneccessaryToggleList)
+        {
+            item.SetActive(UnneccessaryTogglebool);
+        }
+    }
+
 
 
 }
