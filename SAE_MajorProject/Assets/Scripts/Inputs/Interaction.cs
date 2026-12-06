@@ -31,7 +31,7 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
 
         if(!IsOwner)
         {
-            //hitMarker.GetComponent<SpriteRenderer>().enabled = false;
+            hitMarker.GetComponent<SpriteRenderer>().enabled = false;
             //Debug.Log("Hit marker deactivated on other clients");
         }
 
@@ -85,7 +85,11 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
             I_HitObject hit = hitarray[i];
             if(hit != null)
             {
-                
+                if(hit == (playerHealth as Health_BaseClass) as I_HitObject)
+                {
+                    Debug.Log("trying to hit self");
+                    continue;
+                }
                     Debug.Log("using: " + helditem + " to hit: "  + hit);
 
                     if(hit is Health_BaseClass healthclass)
@@ -128,10 +132,12 @@ public class InteractionManager : NetworkBehaviour    // attach to player object
             //Debug.Log();
             I_HitObject hit = hitarray[i] as I_HitObject;
     
-            if(hit is PlayerHealth == playerHealth)
+            if(hit == (playerHealth as Health_BaseClass) as I_HitObject)
             {
-                Debug.Log("cannot hit self");
+                Debug.Log("trying to hit self");
+                continue;
             }
+
             else
             {
                 if(hit is I_Dammageable hitdamage)

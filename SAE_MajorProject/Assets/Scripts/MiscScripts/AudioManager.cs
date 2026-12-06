@@ -5,9 +5,10 @@ using UnityEngine;
 public class AudioManager : MonoBehaviour
 {
     public List<TrackClass> Tracklist;
-    public Dictionary<string, AudioClip> trackDictionary = new Dictionary<string, AudioClip>();
+    public Dictionary<string, TrackClass> trackDictionary = new Dictionary<string, TrackClass>();
     public AudioSource audioSource;
     [SerializeField] private float pitchVariance = 0.15f;
+    private string currentTrack = "Base";
 
     public void OnEnable()
     {
@@ -18,19 +19,33 @@ public class AudioManager : MonoBehaviour
 
         foreach(TrackClass track in Tracklist)
         {
-            trackDictionary.Add(track.name, track.audioClip);
+            trackDictionary.Add(track.name, track);
         }
+
+        PlayAudio("Base", false);
     }
 
     public void PlayAudio(string trackName, bool altpitch)
     {
+
         Debug.Log("attempting to player: " + trackName);
         if(trackDictionary.ContainsKey(trackName))
         {
+            if(trackName == currentTrack && trackDictionary[trackName].TrackOverride == true)
+            {
+                Debug.Log("already playing current track");
+                return;
+            }
+
             AlterSoundPitch(altpitch);
             Debug.Log(trackName + " was played");
-            audioSource.PlayOneShot(trackDictionary[trackName]);
+            audioSource.PlayOneShot(trackDictionary[trackName].audioClip);
             audioSource.pitch = 1f;
+
+            if(trackDictionary[trackName].TrackOverride == true)
+            {
+                currentTrack = trackName;
+            }
         }
         else
         {
@@ -40,17 +55,27 @@ public class AudioManager : MonoBehaviour
 
     public IEnumerator OverrideAudio(string trackName, bool altpitch, float fadeTime)
     {
-        float startVolume = audioSource.volume;
-
-        while (audioSource.volume > 0)
+        if(trackName != currentTrack)
         {
-            audioSource.volume -= startVolume * Time.deltaTime / fadeTime;
-            yield return null; // Wait for the next frame
-        }
+            
+            float startVolume = audioSource.volume;
 
-        audioSource.Stop();
-        PlayAudio(trackName, altpitch);
-        audioSource.volume = startVolume; // Reset volume for next time if needed
+            while (audioSource.volume > 0)
+            {
+                audioSource.volume -= startVolume * Time.deltaTime / fadeTime;
+                yield return null; // Wait for the next frame
+            }
+
+            audioSource.Stop();
+            PlayAudio(trackName, altpitch);
+            audioSource.volume = startVolume; // Reset volume for next time if needed
+
+            if(trackDictionary[trackName].TrackOverride == true)
+            {
+                currentTrack = trackName;
+            }
+
+        }
     }
 
     private void AlterSoundPitch(bool altpitch)
@@ -73,4 +98,5 @@ public class TrackClass
 {
     public string name;
     public AudioClip audioClip;
+    public bool TrackOverride;
 }

@@ -44,7 +44,7 @@ public class NetworkBaseGUI : MonoBehaviour
         if (GUILayout.Button("Host with Relay"))
         {
             multman.StartHostWithRelay();
-            joinCode = multman.joinCode;
+            //joinCode = multman.joinCode;
             
         }
 

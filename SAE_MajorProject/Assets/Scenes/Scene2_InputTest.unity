@@ -1703,18 +1703,31 @@ MonoBehaviour:
   Tracklist:
   - name: Hurt
     audioClip: {fileID: 8300000, guid: 7504a8e0016f0754cb817b1e30bca568, type: 3}
+    TrackOverride: 0
   - name: Hit
     audioClip: {fileID: 8300000, guid: 76da03a3882873d49aa5f4f05cf19b8b, type: 3}
+    TrackOverride: 0
   - name: Whoosh
     audioClip: {fileID: 8300000, guid: 2cf2c0a63b51af7428487edf61d3e349, type: 3}
+    TrackOverride: 0
   - name: Battle
     audioClip: {fileID: 8300000, guid: 2d44035dce0437747878555987b6584e, type: 3}
+    TrackOverride: 1
   - name: Adventure
-    audioClip: {fileID: 8300000, guid: 03ea099c473159a4f87a703b62aeb0f4, type: 3}
+    audioClip: {fileID: 8300000, guid: 5f29c5a577bc1f2479aa5953609ea406, type: 3}
+    TrackOverride: 1
   - name: Boss
     audioClip: {fileID: 8300000, guid: ed7f543477a666f4ab211f05656e4e60, type: 3}
+    TrackOverride: 1
   - name: Base
-    audioClip: {fileID: 8300000, guid: 2d44035dce0437747878555987b6584e, type: 3}
+    audioClip: {fileID: 8300000, guid: 01ac5a545d4d0984794276c245ea1a6f, type: 3}
+    TrackOverride: 1
+  - name: Menu
+    audioClip: {fileID: 8300000, guid: 9a87aea6cc4f0c14d93a34ce575510fb, type: 3}
+    TrackOverride: 1
+  - name: Victory
+    audioClip: {fileID: 8300000, guid: 75cc549bc88804941b41b3c7797dfa88, type: 3}
+    TrackOverride: 1
   audioSource: {fileID: 175235206}
   pitchVariance: 0.15
 --- !u!81 &175235205
@@ -1737,7 +1750,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -1746,7 +1759,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 1.3663275
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -1840,7 +1853,7 @@ MonoBehaviour:
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
+  SynchronizeTransform: 0
   m_InScenePlaced: 1
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
@@ -1922,6 +1935,93 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f8085be7bf205314c8b0dd5665a2b0b7, type: 3}
+--- !u!1 &181829518
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 181829519}
+  - component: {fileID: 181829520}
+  - component: {fileID: 181829521}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &181829519
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181829518}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1295423069}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &181829520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181829518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c47d56f35765734eaf0d70e9f07257b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  EnterTrackName: Base
+  TrackOnEnter: 1
+  enterFadetime: 5
+  ExitTrackName: Adventure
+  TrackOnExit: 1
+  exitFadetime: 5
+--- !u!58 &181829521
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181829518}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 7.75
 --- !u!1001 &182844596
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2492,6 +2592,10 @@ PrefabInstance:
     - target: {fileID: 134315880804192291, guid: 6dca452d455b3344d833ddbc48d70205, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 395737739
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101162330122110357, guid: 6dca452d455b3344d833ddbc48d70205, type: 3}
+      propertyPath: EnterTrackName
+      value: Boss
       objectReference: {fileID: 0}
     - target: {fileID: 3593684623153017153, guid: 6dca452d455b3344d833ddbc48d70205, type: 3}
       propertyPath: m_Name
@@ -4002,6 +4106,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2106281740239254175, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2106281740239254175, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2106281740239254175, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3132242756373581649, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -4024,11 +4140,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3201917910518379803, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
       propertyPath: BaseColour.b
-      value: 0.65471697
+      value: 0.57924527
       objectReference: {fileID: 0}
     - target: {fileID: 3201917910518379803, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
       propertyPath: BaseColour.g
-      value: 0.65471697
+      value: 0.57924527
       objectReference: {fileID: 0}
     - target: {fileID: 3201917910518379803, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
       propertyPath: BaseColour.r
@@ -4062,6 +4178,10 @@ PrefabInstance:
       propertyPath: 'CharacterQueue.Array.data[4]'
       value: 
       objectReference: {fileID: 1869067147}
+    - target: {fileID: 3999774418404072167, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
+      propertyPath: EnterTrackName
+      value: Boss
+      objectReference: {fileID: 0}
     - target: {fileID: 5069854747697807542, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -4078,6 +4198,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Charactermanager (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6534236651684648192, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
+      propertyPath: EnterTrackName
+      value: Boss
+      objectReference: {fileID: 0}
     - target: {fileID: 7939443142684992741, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -4089,6 +4213,10 @@ PrefabInstance:
     - target: {fileID: 7939443142684992741, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
       propertyPath: SceneMigrationSynchronization
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8276326303938720083, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
+      propertyPath: EnterTrackName
+      value: Boss
       objectReference: {fileID: 0}
     - target: {fileID: 9146737915972218647, guid: 1b668bbc2c1c6204abfd867119d55135, type: 3}
       propertyPath: EnterTrackName
@@ -4305,6 +4433,10 @@ PrefabInstance:
     - target: {fileID: 134315880804192291, guid: 6dca452d455b3344d833ddbc48d70205, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 395737739
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101162330122110357, guid: 6dca452d455b3344d833ddbc48d70205, type: 3}
+      propertyPath: EnterTrackName
+      value: Boss
       objectReference: {fileID: 0}
     - target: {fileID: 3593684623153017153, guid: 6dca452d455b3344d833ddbc48d70205, type: 3}
       propertyPath: m_Name
@@ -9767,7 +9899,7 @@ MonoBehaviour:
       currentStackSize: 0
       HotInventoryIndex: 0
       selectedItemBool: 0
-      quotaCount: 10
+      quotaCount: 25
     completedquotaArray: 000000
     RewardItemList:
     - itemType: {fileID: 11400000, guid: a9738a46f1b2e2a47b5b8a7dfeceee44, type: 2}
@@ -9937,10 +10069,11 @@ Transform:
   m_GameObject: {fileID: 1295423065}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.555, y: 0.533, z: 0}
+  m_LocalPosition: {x: 3, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 181829519}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1295423070
