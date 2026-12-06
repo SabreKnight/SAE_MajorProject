@@ -4,6 +4,16 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using Unity.Services.Lobbies.Models;
 using Unity.VisualScripting;
+
+using System.Threading.Tasks;
+using Unity.Netcode.Transports.UTP;
+using Unity.Services.Authentication;
+using Unity.Services.Core;
+using Unity.Services.Relay;
+using Unity.Services.Relay.Models;
+
+using TMPro;
+
 public class MultiplayerManager : NetworkBehaviour
 {
 
@@ -11,6 +21,9 @@ public class MultiplayerManager : NetworkBehaviour
     [SerializeField] private List<NetworkObject> playerobjectList = new List<NetworkObject>();
     [SerializeField] private float SpawnLocationVariance = 3;
     private Vector3 BaseSpawnLocation = Vector3.zero;
+    public string joinCode;
+    public TextMeshProUGUI JoinText;
+    
 
     // upon the network being created
     public override void OnNetworkSpawn()
@@ -57,5 +70,36 @@ public class MultiplayerManager : NetworkBehaviour
         GameManager.Instance.ServerPlayerCount_Rpc();
         GameManager.Instance.SetupPlayerSpawn_Rpc(newPlayer);
     }
+
+    public async Task<bool> StartClientWithRelay(string joinCode)
+    {
+        await UnityServices.InitializeAsync();
+        if (!AuthenticationService.Instance.IsSignedIn)
+        {
+        await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        }
+
+        var allocation = await RelayService.Instance.JoinAllocationAsync(joinCode: joinCode);
+        NetworkManager.Singleton.GetComponent<UnityTransport>().SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, "udp"));
+        //RelayConnection = true;
+        return !string.IsNullOrEmpty(joinCode) && NetworkManager.Singleton.StartClient();
+    }
+
+    public async Task<string> StartHostWithRelay()
+      {
+         await UnityServices.InitializeAsync();
+         if (!AuthenticationService.Instance.IsSignedIn)
+         {
+            await AuthenticationService.Instance.SignInAnonymouslyAsync();
+         }
+
+         Allocation allocation = await RelayService.Instance.CreateAllocationAsync(4);
+         NetworkManager.Singleton.GetComponent<UnityTransport>().SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, "udp"));
+         joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
+         //RelayConnection = true;
+         JoinText.text = "JoinCode: " + joinCode;
+         return NetworkManager.Singleton.StartHost() ? joinCode : null;
+
+      }
 
 }

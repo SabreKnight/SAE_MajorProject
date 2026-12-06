@@ -2,8 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using Unity.Netcode;
 
-public class CharacterManager : MonoBehaviour, I_DeathManager
+public class CharacterManager : NetworkBehaviour, I_DeathManager
 {
     [SerializeField] private int managerCount = 3;
     [SerializeField] private int ActiveCharacterCount = 2;
@@ -18,8 +19,10 @@ public class CharacterManager : MonoBehaviour, I_DeathManager
 
     public void CharacterDied(Health_BaseClass characterHealth)
     {
-        
-        StartCoroutine(CharacterDeath(characterHealth));
+        //if(IsServer)
+        //{
+            StartCoroutine(CharacterDeath(characterHealth));
+        //}
     }
 
     private IEnumerator CharacterDeath(Health_BaseClass characterHealth)
@@ -34,6 +37,11 @@ public class CharacterManager : MonoBehaviour, I_DeathManager
 
     private IEnumerator SpawnCharacter()
     {
+        //if(!IsServer)
+        //{
+        //    yield return null;
+        //}
+
         activeQueue = true;
         Health_BaseClass characterHealth = CharacterQueue[0];
         characterHealth.gameObject.transform.position = new Vector3(transform.position.x + Random.Range(-CharacterSpawnOffset, CharacterSpawnOffset), transform.position.y + Random.Range(-CharacterSpawnOffset, CharacterSpawnOffset), transform.position.z);
@@ -46,6 +54,7 @@ public class CharacterManager : MonoBehaviour, I_DeathManager
 
     private void Start()
     {
+        
         activeQueue = true;
         foreach(Health_BaseClass character in CharacterQueue)
         {
@@ -58,6 +67,11 @@ public class CharacterManager : MonoBehaviour, I_DeathManager
 
     private void Update()
     {
+        //if(!IsServer)
+        //{
+        //    return;
+        //}
+
         if(!activeQueue && CharacterQueue.Count > managerCount - ActiveCharacterCount)
         {
             StartCoroutine(SpawnCharacter());

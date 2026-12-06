@@ -13,6 +13,7 @@ public class PlayerHealth : Health_BaseClass
     private float CurrentHealCooldown;
     private bool activeHealBool;
     private bool healthIsOwner = false;
+    [SerializeField] private float SpawnLocationVariance = 3;
 
     [Header("UI")]
     [SerializeField] private Slider healthSlider;
@@ -46,7 +47,7 @@ public class PlayerHealth : Health_BaseClass
             if(health <= 0f)
             {
                 health = fullhealth;
-                CharacterDeath();
+                CharacterDeath_Rpc();
             }
         }
     }
@@ -99,28 +100,36 @@ public class PlayerHealth : Health_BaseClass
         spriteRenderer.color = BaseColour;
     }
 
-    protected override void CharacterDeath()
+    protected override void CharacterDeath_Rpc()
     {
-        if(charManagerRef == null)
-        {
-            Debug.Log("No reference for character manager on object");
-        }
-        Debug.Log(this.gameObject + " character has died, sending to death manager: ");
+        // if(charManagerRef == null)
+        // {
+        //     Debug.Log("No reference for character manager on object");
+        // }
+        // Debug.Log(this.gameObject + " character has died, sending to death manager: ");
 
-        AnalyticsManager.Instance.DeathEvent((Vector2)transform.position);
-        charManagerRef.CharacterDied(this);
+        // AnalyticsManager.Instance.DeathEvent((Vector2)transform.position);
+        // charManagerRef.CharacterDied(this);
+
+        CharacterSpawn(null);
     }
 
+    
     public override void CharacterSpawn(I_DeathManager deathManager)
     {
-        charManagerRef = deathManager;
-        if(deathManager is PlayerRespawn PS)
+        if(!IsServer)
         {
-            transform.position = PS.gameObject.transform.position;
+            return;
         }
 
+        float randX = Random.Range(-SpawnLocationVariance, SpawnLocationVariance);
+        float randY = Random.Range(-SpawnLocationVariance, SpawnLocationVariance);
+
+        Vector3 SpawnLocation = Vector3.zero + new Vector3(randX, randY, 0f);
+        transform.position = SpawnLocation;
+
         health = fullhealth;
-        HealthGetSet = 0;
+        HealthUpdateText_Rpc(health);
     }
 
     public void SetupHealthUI()

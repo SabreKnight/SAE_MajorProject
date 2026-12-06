@@ -52,7 +52,7 @@ public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
             if(health <= 0f)
             {
                 health = fullhealth;
-                CharacterDeath();
+                CharacterDeath_Rpc();
             }
         }
     }
@@ -128,7 +128,8 @@ public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
         yield return null;
     }
 
-    protected virtual void CharacterDeath()
+    //[Rpc(SendTo.Server)]
+    protected virtual void CharacterDeath_Rpc()
     {
         if(charManagerRef == null)
         {
@@ -161,8 +162,14 @@ public class Health_BaseClass : NetworkBehaviour, I_Dammageable, I_HitObject
         }
     }
 
+    
     public virtual void CharacterSpawn(I_DeathManager deathManager)
     {
+        //if(!IsServer)
+        //{
+        //    return;
+        //}
+
         charManagerRef = deathManager;
         GetComponent<SpriteRenderer>().enabled = true;
         health = fullhealth;
