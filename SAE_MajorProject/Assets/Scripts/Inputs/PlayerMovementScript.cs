@@ -40,6 +40,11 @@ public class PlayerMovementScript : NetworkBehaviour
         
         
         //Debug.Log("Moving player: " + moveDirection);
+        MovePlayer(moveDirection, SprintValue);
+    }
+
+    public void MovePlayer(Vector2 moveDirection, float SprintValue)
+    {
         rigidbodyRef.MovePosition((Vector2)transform.position + (moveDirection * SprintValue * movementSpeed));
     }
 

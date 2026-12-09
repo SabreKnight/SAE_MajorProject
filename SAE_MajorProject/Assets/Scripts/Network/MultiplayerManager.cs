@@ -13,17 +13,33 @@ using Unity.Services.Relay;
 using Unity.Services.Relay.Models;
 
 using TMPro;
+using UnityEngine.UI;
 
 public class MultiplayerManager : NetworkBehaviour
 {
+
+    [Header("Network Technicals")]
+
+    [SerializeField] public NetworkManager networkManager;
+    [SerializeField] private NetworkTransport SingleTransformRef;
+    [SerializeField] private NetworkTransport MultiTransformRef;
+
+    [Header("UI Elements")]
+
+    public TextMeshProUGUI JoinText;
+    public TMP_InputField JoinField;
+    public GameObject UIPanel;
+    [SerializeField] private bool GUILayoutUIActive;
+
+    [Header("Other")]
 
     [SerializeField] private NetworkObject playerNetPrefab;
     [SerializeField] private List<NetworkObject> playerobjectList = new List<NetworkObject>();
     [SerializeField] private float SpawnLocationVariance = 3;
     private Vector3 BaseSpawnLocation = Vector3.zero;
-    public string joinCode;
-    public TextMeshProUGUI JoinText;
-    
+    [SerializeField] private string joinCode;
+
+    #region Spawn Player
 
     // upon the network being created
     public override void OnNetworkSpawn()
@@ -36,6 +52,7 @@ public class MultiplayerManager : NetworkBehaviour
         }
             
         NetworkManager.OnClientConnectedCallback += OnClientConnectedCallback;
+        //NetworkManager.OnServerStopped -= OnServerStopped;
     }
 
     // upon the network being despawned.
@@ -44,6 +61,7 @@ public class MultiplayerManager : NetworkBehaviour
         base.OnNetworkDespawn();
         
         NetworkManager.OnClientConnectedCallback -= OnClientConnectedCallback;
+        //NetworkManager.OnServerStopped -= OnServerStopped;
     }
 
     private void OnClientConnectedCallback(ulong ClientID)
@@ -52,8 +70,12 @@ public class MultiplayerManager : NetworkBehaviour
         SpawnPlayer(ClientID);
     }
 
+    
+
     private void SpawnPlayer(ulong ClientID)
     {
+        HideUIPanel_Rpc();
+
         float randX = Random.Range(-SpawnLocationVariance, SpawnLocationVariance);
         float randY = Random.Range(-SpawnLocationVariance, SpawnLocationVariance);
 
@@ -71,8 +93,15 @@ public class MultiplayerManager : NetworkBehaviour
         GameManager.Instance.SetupPlayerSpawn_Rpc(newPlayer);
     }
 
-    public async Task<bool> StartClientWithRelay(string joinCode)
+    #endregion
+
+    #region Authority
+
+    private async Task<bool> StartClientWithRelay()
     {
+        joinCode = JoinField.text;
+        NetworkManager.NetworkConfig.NetworkTransport = MultiTransformRef;
+
         await UnityServices.InitializeAsync();
         if (!AuthenticationService.Instance.IsSignedIn)
         {
@@ -85,21 +114,175 @@ public class MultiplayerManager : NetworkBehaviour
         return !string.IsNullOrEmpty(joinCode) && NetworkManager.Singleton.StartClient();
     }
 
-    public async Task<string> StartHostWithRelay()
-      {
-         await UnityServices.InitializeAsync();
-         if (!AuthenticationService.Instance.IsSignedIn)
-         {
-            await AuthenticationService.Instance.SignInAnonymouslyAsync();
-         }
+    private async Task<string> StartHostWithRelay()
+    {
+        NetworkManager.NetworkConfig.NetworkTransport = MultiTransformRef;
 
-         Allocation allocation = await RelayService.Instance.CreateAllocationAsync(4);
-         NetworkManager.Singleton.GetComponent<UnityTransport>().SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, "udp"));
-         joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
-         //RelayConnection = true;
-         JoinText.text = "JoinCode: " + joinCode;
-         return NetworkManager.Singleton.StartHost() ? joinCode : null;
+        await UnityServices.InitializeAsync();
+        if (!AuthenticationService.Instance.IsSignedIn)
+        {
+        await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        }
 
-      }
+        Allocation allocation = await RelayService.Instance.CreateAllocationAsync(4);
+        NetworkManager.Singleton.GetComponent<UnityTransport>().SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, "udp"));
+        joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
+        //RelayConnection = true;
+        JoinText.text = "JoinCode: " + joinCode;
+        return NetworkManager.Singleton.StartHost() ? joinCode : null;
+
+    }
+
+    public void StartHost()
+    {
+        NetworkManager.NetworkConfig.NetworkTransport = MultiTransformRef;
+        NetworkManager.Singleton.StartHost();
+    }
+
+    public void StartClient()
+    {
+        //NetworkManager.NetworkConfig.NetworkTransport = MultiTransformRef;
+        NetworkManager.Singleton.StartClient();
+    }
+
+    public void StartServer()
+    {
+        NetworkManager.NetworkConfig.NetworkTransport = MultiTransformRef;
+        NetworkManager.Singleton.StartServer();
+    }
+
+    public void StartSingle()
+    {
+        NetworkManager.NetworkConfig.NetworkTransport = SingleTransformRef;
+        NetworkManager.Singleton.StartHost();
+    }
+
+    #endregion
+
+    #region UI Scripts
+
+    private void Awake()
+    {
+        if(networkManager == null)
+        {
+            networkManager = FindFirstObjectByType<NetworkManager>();
+        }
+    }
+
+    private void OnGUI()
+    {
+        if(GUILayoutUIActive == false)
+        {
+            return;
+        }
+
+        GUILayout.BeginArea(new Rect(10, 10, 300, 300));
+        if (!networkManager.IsClient && !networkManager.IsServer)
+        {
+            StartButtons();
+        }
+        else
+        {
+            StatusLabels();
+
+            //SubmitNewPosition();
+        }
+
+        GUILayout.EndArea();
+    }
+
+
+    private void StartButtons()
+    {
+
+        if (GUILayout.Button("SinglePlayer"))
+        {
+            StartSingle();
+        }
+
+        NonRelay();
+
+
+        GUILayout.Label("JoinCode:");
+
+
+        joinCode = GUILayout.TextField(joinCode);
+
+        if (GUILayout.Button("Host with Relay"))
+        {
+            StartHostWithRelay();
+            //joinCode = multman.joinCode;
+            
+        }
+
+        if (GUILayout.Button("Client with relay")) 
+        {
+            StartClientWithRelay();
+        }
+    }
+
+    private void NonRelay()
+    {
+
+        if (GUILayout.Button("Host"))
+        {
+            StartHost();
+        }
+        
+        if (GUILayout.Button("Client")) 
+        {    
+            StartClient();
+        }
+        
+        if (GUILayout.Button("Server")) 
+        {
+            StartServer();
+        }
+
+        GUILayout.Space(10);
+    }
+
+    private void StatusLabels()
+    {
+        //GUILayout.Label("JoinCode: " + joinCode)
+        
+        var mode = NetworkManager.Singleton.IsHost ?
+        "Host" : NetworkManager.Singleton.IsServer ? "Server" : "Client";
+        
+
+        //GUILayout.Label("Transport: " +  NetworkManager.Singleton.NetworkConfig.NetworkTransport.GetType().Name);
+        //GUILayout.Label("Mode: " + mode);
+    }
+
+    public void SelectRelay(int type)
+    {
+        switch(type)
+        {
+            case 1:
+            {
+                StartHostWithRelay();
+                break;
+            }
+            case 2:
+            {
+                StartClientWithRelay();
+                break;
+            }
+        }
+    }
+
+    public void ChangeJoinCodeText(string edit)
+    {
+        //joinCode = edit;
+        joinCode = JoinField.text;
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void HideUIPanel_Rpc()
+    {
+        UIPanel.SetActive(false);
+    }
+
+    #endregion
 
 }

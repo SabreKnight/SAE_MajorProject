@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Netcode;
 
 public class MusicArea : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class MusicArea : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         Debug.Log("trigger entered the area:" + collision.gameObject);
-        if(collision.gameObject.CompareTag("Player") && TrackOnEnter == true)
+        if(collision.gameObject.GetComponent<NetworkObject>() == GameManager.Instance.Playerobj && TrackOnEnter == true)
         {
             if(GameManager.Instance.audioManagerSingleton.audioSource.isPlaying)
             {
@@ -28,7 +29,7 @@ public class MusicArea : MonoBehaviour
     void OnTriggerExit2D(Collider2D collision)
     {
         Debug.Log("trigger exited the area:" + collision.gameObject);
-        if(collision.gameObject.CompareTag("Player") && TrackOnExit == true)
+        if(collision.gameObject.GetComponent<NetworkObject>() == GameManager.Instance.Playerobj && TrackOnExit == true)
         {
             if(GameManager.Instance.audioManagerSingleton.audioSource.isPlaying)
             {

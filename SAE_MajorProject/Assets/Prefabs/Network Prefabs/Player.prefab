@@ -432,6 +432,7 @@ MonoBehaviour:
   InvultimerCount: 0.2
   invulCurrentTime: 0
   invulBool: 0
+  SpawnLocationVariance: 3
   healthSlider: {fileID: 0}
   healthText: {fileID: 0}
 --- !u!95 &7652082864427269922
@@ -515,7 +516,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   NetworkTransformExpanded: 0
   AutoOwnerAuthorityTickOffset: 1
-  PositionInterpolationType: 0
+  PositionInterpolationType: 1
   RotationInterpolationType: 0
   ScaleInterpolationType: 0
   PositionLerpSmoothing: 1

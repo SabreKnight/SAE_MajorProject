@@ -258,6 +258,9 @@ public class InputManager_Cont : MonoBehaviour
     {
         //PlayerObject.transform.position += (Vector3)(moveValue * CheckSprint() * 0.01f );
         playerMovementScript.MovePlayer_Rpc(moveValue, CheckSprint());
+        playerMovementScript.MovePlayer(moveValue, CheckSprint());
+        
+
         if(moveValue != Vector2.zero)
         {
             TrueLookdirection = moveValue;
